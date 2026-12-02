@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { content, localPath, profile, type Language } from '../data/site';
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+const t = content[lang];
+const initial = t.views.default;
+const a = t.ahorrapp;
+const e = t.extension;
+const learning = t.learning;
+const contact = t.contacts.default;
+---
+<Layout lang={lang} title={lang === 'es' ? 'Portfolio personal' : 'Personal portfolio'}>
+  <section class="hero observed" id="home" data-section="home" data-views={JSON.stringify(t.views)}>
+    <div class="session-line" aria-label="Terminal"><span class="session-user">bruno@portfolio</span><span>:</span><span>~/home</span><span class="cursor" aria-hidden="true"></span></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker" data-copy="kicker">{initial.kicker}</p>
+        <h1 data-copy="headline">{initial.headline[0]}{' '}<br />{initial.headline[1]}</h1>
+        <p class="intro" data-copy="intro">{initial.intro}</p>
+        <div class="actions">
+          <a class="primary-cta" data-copy-link="primary" href={initial.href}>{initial.primary}<span aria-hidden="true">↓</span></a>
+          <a class="secondary-cta" href="#contact">{lang === 'es' ? 'Contacto' : 'Contact'} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="runtime-field" aria-hidden="true">
+        <div class="runtime-readout"><span>PROCESS FIELD</span><span>03 SIGNALS</span></div>
+        <div class="runtime-grid"><span class="runtime-node node-input"></span><span class="runtime-node node-build"></span><span class="runtime-node node-output"></span><i class="runtime-scan"></i></div>
+        <div class="runtime-labels"><span>INPUT</span><span>BUILD</span><span>OUTPUT</span></div>
+      </div>
+    </div>
+    <div class="identity-line"><span>BRUNO</span><span>{t.identity}</span><span>{t.location}</span></div>
+  </section>
+  <section class="work observed" id="work" data-section="work">
+    <div class="section-label"><span>~/work</span><span>{t.selected}</span></div>
+    <article class="project project-featured">
+      <div class="project-heading"><p>WPP PRODUCTION URUGUAY<br />{e.type}</p><h2>{e.title}</h2></div>
+      <div class="project-copy"><p class="project-lead">{e.lead}</p><p>{e.context}</p></div>
+      <dl class="facts">
+        <div><dt>{e.technology}</dt><dd>{e.technologyValue}</dd></div>
+        <div><dt>{e.setting}</dt><dd>{e.settingValue}</dd></div>
+        <div><dt>{e.format}</dt><dd>{e.formatValue}</dd></div>
+        <div><dt>{e.focus}</dt><dd>{e.focusValue}</dd></div>
+      </dl>
+      <div class="project-links"><a href={localPath(lang, 'projects/vscode-email')}>{e.notes}<span aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="project project-secondary">
+      <div class="project-heading"><p>HOLBERTON SCHOOL<br />{a.type}</p><h2>Ahorrapp</h2></div>
+      <div class="project-copy"><p class="project-lead">{a.lead}</p><p>{a.context}</p></div>
+      <dl class="facts">
+        <div><dt>{a.duration}</dt><dd>{a.durationValue}</dd></div>
+        <div><dt>{a.setting}</dt><dd>{a.settingValue}</dd></div>
+        <div><dt>{a.format}</dt><dd>{a.formatValue}</dd></div>
+        <div><dt>{a.focus}</dt><dd>{a.focusValue}</dd></div>
+      </dl>
+      <div class="project-links"><a href={localPath(lang, 'projects/ahorrapp')}>{a.notes}<span aria-hidden="true">→</span></a><a href="https://github.com/Matilop15/Ahorrapp" target="_blank" rel="noopener noreferrer">{a.repository}<span aria-hidden="true">↗</span></a></div>
+    </article>
+    <section class="learning" aria-labelledby="learning-title">
+      <div class="section-label"><span>~/learn</span><span>{learning.label}</span></div>
+      <h2 id="learning-title">{learning.title}</h2>
+      <p class="learning-intro">{learning.intro}</p>
+      <div class="learning-grid">
+        {learning.items.map((item) => (
+          <article class="learning-item">
+            <h3>{item.name}</h3>
+            <p class="learning-focus">{item.focus}</p>
+            <p class="learning-description">{item.description}</p>
+            <div class="project-links"><a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${learning.repository}: ${item.name}`}>{learning.repository}<span aria-hidden="true">↗</span></a></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </section>
+  <section class="contact observed" id="contact" data-section="contact" data-contacts={JSON.stringify(t.contacts)} data-email={profile.email}>
+    <div class="section-label"><span>~/contact</span><span>{t.contactLabel}</span></div>
+    <div class="contact-grid"><h2 data-contact="headline">{contact.headline[0]}{' '}<br />{contact.headline[1]}</h2><div class="contact-copy"><p data-contact="text">{contact.text}</p><a class="contact-cta" data-contact="action" href={`mailto:${profile.email}?subject=${encodeURIComponent(contact.subject)}`}>{contact.action}<span aria-hidden="true">↗</span></a></div></div>
+    <div class="social-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+  </section>
+</Layout>

@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { content, localPath, type Language } from '../data/site';
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+const t = content[lang];
+const a = t.ahorrapp;
+---
+<Layout lang={lang} title="Ahorrapp" section="projects/ahorrapp">
+  <section class="case-hero">
+    <div class="case-breadcrumb"><a href={`${localPath(lang)}#work`}>~/work</a> / ahorrapp</div>
+    <div class="case-title"><h1>Ahorrapp</h1><div class="case-summary"><p>{a.lead}</p><div class="case-command"><p><span>{a.duration}</span>{a.durationValue}</p><p><span>{a.setting}</span>{a.settingValue}</p></div></div></div>
+    <div class="case-meta"><span>{a.type}</span><span>{a.formatValue}</span><span>{a.focusValue}</span></div>
+  </section>
+  <section class="ahorrapp-brand" aria-label="Ahorrapp"><img src="/projects/ahorrapp/logo.png" alt="" width="2000" height="1452" /><img src="/projects/ahorrapp/letters.png" alt="Ahorrapp" width="1351" height="241" /></section>
+  <section class="case-body">
+    <div class="case-block"><h2>{a.project}</h2><div class="case-block-content"><p>{a.context}</p></div></div>
+    <div class="case-block"><h2>{a.problem}</h2><div class="case-block-content"><p>{a.problemText}</p></div></div>
+    <div class="case-block"><h2>{a.approach}</h2><div class="case-block-content"><p>{a.approachText}</p></div></div>
+  </section>
+  <div class="case-outro"><p>{a.lead}</p><div class="case-actions"><a href={`${localPath(lang)}#work`}>{a.back}<span aria-hidden="true">←</span></a><a href="https://github.com/Matilop15/Ahorrapp" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span></a></div></div>
+</Layout>

@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { content, localPath, type Language } from '../data/site';
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+const e = content[lang].extension;
+---
+<Layout lang={lang} title={e.title} section="projects/vscode-email">
+  <section class="case-hero">
+    <div class="case-breadcrumb"><a href={`${localPath(lang)}#work`}>~/work</a> / Email Tool</div>
+    <div class="case-title extension-title"><h1>{e.title}</h1><div class="case-summary"><p>{e.lead}</p><div class="case-command"><p><span>{e.technology}</span>{e.technologyValue}</p><p><span>{e.setting}</span>{e.settingValue}</p></div></div></div>
+    <div class="case-meta"><span>{e.type}</span><span>{e.formatValue}</span><span>{e.focusValue}</span></div>
+  </section>
+  <section class="case-body">
+    <div class="case-block"><h2>{e.project}</h2><div class="case-block-content"><p>{e.context}</p></div></div>
+    <div class="case-block"><h2>{e.problem}</h2><div class="case-block-content"><p>{e.problemText}</p></div></div>
+    <div class="case-block"><h2>{e.approach}</h2><div class="case-block-content">{e.features.map((feature) => <p>{feature}</p>)}</div></div>
+    <div class="case-block"><h2>{e.development}</h2><div class="case-block-content"><p>{e.developmentText}</p></div></div>
+  </section>
+  <div class="case-outro"><p>{e.lead}</p><div class="case-actions"><a href={`${localPath(lang)}#work`}>{e.back}<span aria-hidden="true">←</span></a></div></div>
+</Layout>

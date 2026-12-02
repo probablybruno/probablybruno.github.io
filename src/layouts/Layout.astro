@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import { content, localPath, type Language } from '../data/site';
+interface Props { lang: Language; title: string; section?: string; }
+const { lang, title, section = 'home' } = Astro.props;
+const t = content[lang];
+const otherLang = lang === 'es' ? 'en' : 'es';
+const page = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '').replace(/^\/+|\/+$/g, '');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content={lang === 'es' ? 'Portfolio personal de Bruno.' : 'Bruno’s personal portfolio.'} />
+    <meta name="theme-color" content="#0b0f0c" />
+    <title>{title} · Bruno</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body data-view="default" data-section={section} data-locale={lang}>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="topbar">
+      <a class="brand" href={`${localPath(lang)}#home`} aria-label={`Bruno — ${t.home}`}><span class="prompt-mark" aria-hidden="true">›_</span><span>bruno</span></a>
+      <nav class="nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}>
+        <a href={`${localPath(lang)}#home`} data-nav="home" aria-current={section === 'home' ? 'location' : undefined}>{t.home}</a>
+        <a href={`${localPath(lang)}#work`} data-nav="work" aria-current={section.startsWith('projects/') ? 'page' : undefined}>{t.work}</a>
+        <a href={localPath(otherLang, page)} lang={otherLang} hreflang={otherLang} aria-label={t.language} data-language>{otherLang.toUpperCase()}</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <div class="statusbar" role="region" aria-label={lang === 'es' ? 'Estado de la página y vista' : 'Page status and view'}>
+      <div class="status-location" role="status" aria-live="polite"><span class="status-dot"></span><span>PATH</span><strong id="status-path">~/{section}</strong></div>
+      <div class="status-mode-wrap">
+        <button class="status-mode" id="view-toggle" type="button" aria-expanded="false" aria-controls="view-menu"><span>{t.view}</span><strong id="status-view">DEV</strong><span class="view-chevron" aria-hidden="true">⌃</span></button>
+        <div class="view-menu" id="view-menu" role="group" aria-label={t.choose} hidden>
+          {Object.entries(t.modes).map(([view, label]) => <button type="button" data-view={view} data-label={label} aria-pressed={view === 'default'}><span aria-hidden="true">›</span>{label}</button>)}
+        </div>
+      </div>
+      <div class="status-time"><span id="clock">--:-- UYT</span></div>
+    </div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
